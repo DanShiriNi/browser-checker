@@ -2144,11 +2144,21 @@
             ],
             performance: [
                 {
-                    id: 'loadSpeed', label: 'Быстро загружает страницы', type: 'float', unit: 'индекс',
-                    derive: (v) => v >= 2.5 ? 'быстро' : 'медленно', check: (v) => v >= 2.5,
+                    id: 'loadHTMLSpeed', label: 'Быстро загружает страницы', type: 'float', unit: 'индекс',
+                    derive: (v) => v < getAverageValue('performance', 'loadHTMLSpeed') ? 'быстро' : 'медленно',
+                    check: (v) => v < getAverageValue('performance', 'loadHTMLSpeed'),
                     helpUrl: 'https://browserbench.org/Speedometer3.1/'
                 },
-                { id: 'noGifLag', label: 'Не лагает на страницах с GIF-изображениями', type: 'toggle', helpUrl: 'https://tenor.com/' }
+                {
+                    id: 'loadAnimationSpeed', label: 'Быстро загружает анимации', type: 'float', unit: 'индекс',
+                    derive: (v) => v < getAverageValue('performance', 'loadAnimationSpeed') ? 'быстро' : 'медленно',
+                    check: (v) => v < getAverageValue('performance', 'loadAnimationSpeed'),
+                    helpUrl: 'https://browserbench.org/MotionMark1.3.2/'
+                },
+                {
+                    id: 'noGifLag', label: 'Не лагает на страницах с GIF-изображениями', type: 'toggle',
+                    helpUrl: 'https://tenor.com/'
+                }
             ],
             ram: [
                 {
